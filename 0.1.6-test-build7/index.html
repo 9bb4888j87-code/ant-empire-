@@ -6711,7 +6711,7 @@ const AntGL=(()=>{
      o.matrices.push(rx*cp*c,rx*sp,rx*cp*sn,0,-rz*sp*c,rz*cp,-rz*sp*sn,0,-ry*sn,0,ry*c,0,x,z,y,1);
     }
     for(const [key,o] of groups){
-     if(!o.matrices.length){o.mesh.setEnabled(false);if(seq-o.last>240){shadow.removeShadowCaster(o.mesh);o.mesh.dispose(false,true);groups.delete(key)}continue}
+     if(!o.matrices.length){o.mesh.setEnabled(false);if(seq-o.last>240){shadow.removeShadowCaster(o.mesh);const material=o.mesh.material;o.mesh.dispose(false,false);material.dispose(false,false);groups.delete(key)}continue}
      o.mesh.setEnabled(true);o.mesh.thinInstanceSetBuffer('matrix',new Float32Array(o.matrices),16,false);
     }
     scene.render();resetView();g.drawImage(canvas,0,0,W,H);return true;
